@@ -1,0 +1,40 @@
+# Model catalogue for the shared service.
+# The rule of thumb: use the smallest model that is good enough for the task.
+# Every entry needs an owner, a licence check and a data classification before
+# it is offered to users (see policies/).
+
+default_model: qwen2.5-7b-instruct-awq
+
+models:
+  - id: qwen2.5-7b-instruct-awq
+    hf_repo: Qwen/Qwen2.5-7B-Instruct-AWQ
+    quantization: awq
+    gpus: 1
+    max_model_len: 8192
+    use_for: [chat, summarisation, coding help, teaching]
+    max_data_class: internal
+
+  - id: llama-3.1-8b-instruct
+    hf_repo: meta-llama/Llama-3.1-8B-Instruct
+    quantization: null
+    gpus: 1
+    max_model_len: 8192
+    use_for: [chat, summarisation]
+    max_data_class: internal
+    note: licence requires acceptance on Hugging Face before download
+
+  - id: qwen2.5-32b-instruct-awq
+    hf_repo: Qwen/Qwen2.5-32B-Instruct-AWQ
+    quantization: awq
+    gpus: 2
+    max_model_len: 16384
+    use_for: [long documents, complex reasoning]
+    max_data_class: confidential
+    note: only on request, larger energy footprint per token
+
+  - id: bge-m3
+    hf_repo: BAAI/bge-m3
+    task: embedding
+    gpus: 0.25
+    use_for: [retrieval, semantic search]
+    max_data_class: confidential
